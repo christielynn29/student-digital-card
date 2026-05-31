@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Student Card Globe National Plus 3</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  </head>
+
+  <body>
+    <div class="title">Digital Student Card<br />Globe National Plus 3</div>
+
+    <div class="container">
+      <!-- FORM -->
+      <div class="form">
+        <div class="form-header">
+          <h3>Input Data Siswa</h3>
+          <button class="btn-export" onclick="exportExcel()">Export</button>
+        </div>
+
+        <input type="text" id="nama" placeholder="Nama" />
+        <input type="text" id="nis" placeholder="NIS" />
+        <input type="text" id="kelas" placeholder="Kelas" />
+
+        <label class="upload-box">
+          📷 Upload Foto
+          <input type="file" id="foto" hidden />
+        </label>
+
+        <button onclick="submitData()">Submit</button>
+        <button id="downloadBtn" onclick="downloadCard()" style="display: none">
+          Download Card
+        </button>
+      </div>
+
+      <!-- CARD -->
+      <div class="preview">
+        <div class="card" id="card">
+          <div class="side">
+            <div class="vertical-text">
+              S<br />T<br />U<br />D<br />E<br />N<br />T<br /><br />C<br />A<br />R<br />D
+            </div>
+          </div>
+
+          <div class="photo">
+            <img id="previewFoto" src="https://via.placeholder.com/150" />
+          </div>
+
+          <div class="info">
+            <h3 id="prevNama">-</h3>
+            <p id="prevNis">-</p>
+            <div class="line"></div>
+            <p id="prevKelas">-</p>
+          </div>
+
+          <div id="qrcode" class="qr"></div>
+          <div class="year">2026</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
